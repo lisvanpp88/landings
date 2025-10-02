@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fuego Rodante — Catering & Food Truck</title>
+  <meta name="description" content="Catering & Food Truck para eventos. Menús street y gourmet, logística completa, calendario de reservas y degustación gratis para eventos >50 pax." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Outfit',system-ui, -apple-system, Segoe UI, Roboto, Inter, 'Helvetica Neue', Arial}
+    .hover-card{transition:transform .25s ease, box-shadow .25s ease}
+    .hover-card:hover{transform:translateY(-2px)}
+    .glass{backdrop-filter:saturate(1.2) blur(10px)}
+    .bg-fire{
+      background:
+        radial-gradient(900px 500px at 0% 0%, rgba(251,191,36,.16), transparent 40%),
+        radial-gradient(900px 500px at 100% 0%, rgba(244,63,94,.18), transparent 45%),
+        linear-gradient(180deg, #0b0b0e 0%, #111113 60%, #17171b 100%);
+    }
+    .tag{border:1px solid rgba(255,255,255,.14)}
+    .ring-gradient{box-shadow:0 0 0 2px rgba(251,146,60,.35) inset, 0 1px 2px rgba(0,0,0,.45)}
+    .btn{transition:transform .15s ease}
+    .btn:active{transform:translateY(1px)}
+  </style>
+  <!-- JSON-LD SEO -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Caterer",
+    "name":"Fuego Rodante",
+    "address":{"@type":"PostalAddress","streetAddress":"1234 NW 7th Ave","addressLocality":"Miami","addressRegion":"FL","postalCode":"33136","addressCountry":"US"},
+    "telephone":"+1-786-555-0123",
+    "areaServed":"Miami-Dade, FL",
+    "sameAs":["https://instagram.com/fuegorodante","https://facebook.com/fuegorodante","https://tiktok.com/@fuegorodante"]
+  }
+  </script>
+</head>
+<body class="min-h-screen text-zinc-100 bg-fire">
+  <!-- BRAND CONFIG -->
+  <script>
+    const BRAND = {
+      name: "Fuego Rodante",
+      tagline: "Catering & Food Truck para eventos que prenden",
+      city: "Miami, FL",
+      address: "1234 NW 7th Ave, Miami, FL 33136",
+      phoneDisplay: "+1 (786) 555-0123",
+      whatsappNumber: "17865550123", // solo dígitos
+      instagram: "https://instagram.com/fuegorodante",
+      facebook: "https://facebook.com/fuegorodante",
+      tiktok: "https://tiktok.com/@fuegorodante",
+      hero: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop", // food truck night
+      capacityPerTruck: 120, // comensales por servicio por turno
+      serviceRadius: "Miami-Dade & Broward",
+      tastingOffer: true
+    };
+    function waLink(msg="Hola, quiero reservar el food truck. Fecha: [dd/mm], Personas: [n], Ciudad: [lugar]. Menú: [Street/Gourmet]. ¿Disponibilidad y precio?"){
+      const encoded = encodeURIComponent(msg);
+      return `https://wa.me/${BRAND.whatsappNumber}?text=${encoded}`;
+    }
+  </script>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-black/40 glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-2xl bg-amber-500 text-black grid place-items-center shadow ring-1 ring-white/10">🌮</div>
+        <span class="font-extrabold tracking-tight" id="brandName">Fuego Rodante</span>
+      </div>
+      <nav class="hidden sm:flex items-center gap-5 text-sm text-zinc-200">
+        <a href="#menus" class="hover:underline">Menús</a>
+        <a href="#capacidad" class="hover:underline">Capacidad</a>
+        <a href="#logistica" class="hover:underline">Logística</a>
+        <a href="#calendario" class="hover:underline">Calendario</a>
+        <a id="waTop" class="btn inline-flex items-center gap-2 rounded-2xl px-4 py-2 bg-rose-600 text-white hover:opacity-90" target="_blank">WhatsApp</a>
+      </nav>
+      <button id="menuBtn" class="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/10 bg-white/10 text-zinc-100" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <!-- Mobile Menu -->
+  <div id="menuBackdrop" class="sm:hidden fixed inset-0 bg-black/60 opacity-0 pointer-events-none transition-opacity"></div>
+  <div id="mobileMenu" class="sm:hidden fixed inset-x-0 top-16 z-40 bg-zinc-900/95 border-b border-white/10 shadow-md origin-top scale-y-0 opacity-0 pointer-events-none transition-all transform">
+    <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-3 text-base">
+      <a href="#menus" class="py-2">Menús</a>
+      <a href="#capacidad" class="py-2">Capacidad</a>
+      <a href="#logistica" class="py-2">Logística</a>
+      <a href="#calendario" class="py-2">Calendario</a>
+      <a id="waTopMobile" target="_blank" class="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 bg-rose-600 text-white">WhatsApp</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <img id="heroImg" alt="Food truck en evento" class="w-full h-[72vh] object-cover object-center opacity-70" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+    <div class="absolute inset-0 max-w-6xl mx-auto px-4 sm:px-6 flex items-end pb-14">
+      <div class="text-white max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 glass mb-4">
+          <span class="text-sm" id="city">Miami, FL</span>
+          <span class="hidden sm:inline text-xs opacity-80">Radio: <span id="radius">Miami-Dade & Broward</span></span>
+        </div>
+        <h1 id="tagline" class="text-4xl sm:text-6xl font-extrabold leading-tight">Catering & Food Truck para tu evento</h1>
+        <p class="mt-3 text-lg text-white/90">Reservas por fecha y número de personas. Menús street y gourmet, servicio ágil y sabroso.</p>
+        <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/90 text-black font-semibold">🎁 Degustación gratis para eventos >50 pax</div>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a id="waHero" class="btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-rose-600 text-white hover:opacity-90" target="_blank">Cotizar por WhatsApp</a>
+          <a href="#menus" class="btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-white/90 text-zinc-900 hover:bg-white">Ver menús</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚS -->
+  <section id="menus" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Menús</h2>
+      <a href="#calendario" class="text-sm underline">Reservar fecha</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="hover-card rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <div class="flex items-center justify-between mb-2"><p class="font-semibold">Street</p><span class="font-extrabold">$15 / pax</span></div>
+        <ul class="text-sm text-zinc-300 space-y-2 list-disc list-inside">
+          <li>Tacos (pollo, cerdo, veggie)</li>
+          <li>Loaded fries</li>
+          <li>Salsas caseras</li>
+        </ul>
+        <a class="mt-4 inline-flex rounded-2xl px-4 py-2 bg-rose-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Menú Street — Personas: [n] — Fecha: [dd/mm]'),'_blank');return false;">Elegir</a>
+      </div>
+      <div class="hover-card rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <div class="flex items-center justify-between mb-2"><p class="font-semibold">Gourmet</p><span class="font-extrabold">$28 / pax</span></div>
+        <ul class="text-sm text-zinc-300 space-y-2 list-disc list-inside">
+          <li>Mini sliders premium</li>
+          <li>Tacos de brisket / shrimp</li>
+          <li>Postre individual</li>
+        </ul>
+        <a class="mt-4 inline-flex rounded-2xl px-4 py-2 bg-rose-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Menú Gourmet — Personas: [n] — Fecha: [dd/mm]'),'_blank');return false;">Elegir</a>
+      </div>
+      <div class="hover-card rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <div class="flex items-center justify-between mb-2"><p class="font-semibold">Veggie/Vegano</p><span class="font-extrabold">$22 / pax</span></div>
+        <ul class="text-sm text-zinc-300 space-y-2 list-disc list-inside">
+          <li>Tacos de coliflor & jackfruit</li>
+          <li>Bowls con quinoa</li>
+          <li>Salsas sin lácteos</li>
+        </ul>
+        <a class="mt-4 inline-flex rounded-2xl px-4 py-2 bg-rose-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Menú Veggie/Vegano — Personas: [n] — Fecha: [dd/mm]'),'_blank');return false;">Elegir</a>
+      </div>
+    </div>
+    <p class="mt-3 text-xs text-zinc-400">Precios orientativos. Confirma el total por WhatsApp según ubicación y duración del servicio.</p>
+  </section>
+
+  <!-- CAPACIDAD -->
+  <section id="capacidad" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Capacidad</h2>
+      <span class="text-sm opacity-80">Por truck: <span id="capTruck">120</span> pax/turno</span>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6 items-start">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-semibold mb-2">Cálculo rápido</h3>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input class="border border-white/10 bg-white/10 text-white placeholder:text-zinc-400 rounded-xl px-3 py-2" placeholder="Personas" id="inpPax" type="number" min="1" />
+          <select class="border border-white/10 bg-white/10 text-white rounded-xl px-3 py-2" id="inpDuracion">
+            <option value="2">Servicio 2 h</option>
+            <option value="3">Servicio 3 h</option>
+            <option value="4">Servicio 4 h</option>
+          </select>
+        </div>
+        <div class="mt-4 text-sm text-zinc-300" id="calcOut">Ingresa personas y duración para estimar trucks y staff.</div>
+      </div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-semibold mb-2">Notas de servicio</h3>
+        <ul class="text-sm text-zinc-300 space-y-2 list-disc list-inside">
+          <li>1 truck atiende ~<span id="capPerTruck">120</span> pax por turno (flujo ágil).</li>
+          <li>Staff recomendado: 1 por cada 40–50 pax.</li>
+          <li>Se pueden sumar trucks para >150 pax.</li>
+          <li>Tiempo de montaje y desmontaje: 45–60 min.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGÍSTICA -->
+  <section id="logistica" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-6">Logística</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-semibold mb-2">Espacio & Accesos</h3>
+        <p class="text-sm text-zinc-300">Requerimos 8×3 m libres y altura 3 m. Acceso para vehículo y punto de carga si aplica.</p>
+      </div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-semibold mb-2">Energía & Gas</h3>
+        <p class="text-sm text-zinc-300">Operamos con sistema propio. Tomacorriente opcional 110V si el venue lo permite.</p>
+      </div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-semibold mb-2">Permisos & Seguros</h3>
+        <p class="text-sm text-zinc-300">Licencias y seguro vigentes. Certificados disponibles bajo solicitud.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDARIO / RESERVA -->
+  <section id="calendario" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-bold text-lg mb-2">Oferta activa</h3>
+        <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/90 text-black font-semibold">🎁 Degustación gratis para eventos >50 pax</div>
+        <p class="text-sm text-zinc-300 mt-2">Aplican términos: reserva confirmada y fecha con disponibilidad.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-bold text-lg mb-4">🗓️ Reserva / Consulta</h3>
+        <form id="waForm" class="grid gap-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="border border-white/10 bg-white/10 text-white placeholder:text-zinc-400 rounded-xl px-3 py-2" placeholder="Nombre" name="nombre" required />
+            <input class="border border-white/10 bg-white/10 text-white placeholder:text-zinc-400 rounded-xl px-3 py-2" placeholder="Fecha del evento" name="fecha" type="date" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="border border-white/10 bg-white/10 text-white placeholder:text-zinc-400 rounded-xl px-3 py-2" placeholder="Ciudad / Venue" name="lugar" />
+            <input class="border border-white/10 bg-white/10 text-white placeholder:text-zinc-400 rounded-xl px-3 py-2" placeholder="Personas (aprox)" name="pax" type="number" min="1" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <select class="border border-white/10 bg-white/10 text-white rounded-xl px-3 py-2" name="menu">
+              <option>Street</option>
+              <option>Gourmet</option>
+              <option>Veggie/Vegano</option>
+            </select>
+            <select class="border border-white/10 bg-white/10 text-white rounded-xl px-3 py-2" name="servicio">
+              <option>Food truck</option>
+              <option>Buffet en sitio</option>
+              <option>Box lunch</option>
+            </select>
+          </div>
+          <textarea class="border border-white/10 bg-white/10 text-white placeholder:text-zinc-400 rounded-xl px-3 py-2 min-h-[90px]" placeholder="Notas (horario, restricciones, etc.)" name="notas"></textarea>
+          <button class="btn rounded-2xl px-5 py-3 bg-rose-600 text-white hover:opacity-90" type="submit">Consultar por WhatsApp</button>
+          <p class="text-xs text-zinc-400">Abriremos WhatsApp con tu mensaje prellenado.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTUDIO / CONTACTO -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-bold text-lg mb-4">Contacto</h3>
+        <p class="text-sm text-zinc-300">Dirección: <span id="address">1234 NW 7th Ave, Miami, FL 33136</span></p>
+        <p class="text-sm text-zinc-300">Tel: <span id="phone2">+1 (786) 555-0123</span></p>
+        <div class="mt-4 aspect-[16/9] w-full overflow-hidden rounded-xl">
+          <iframe
+            src="https://www.google.com/maps?q=1234+NW+7th+Ave,+Miami,+FL+33136&output=embed"
+            class="w-full h-full border-0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-3 text-sm">
+          <a id="ig" class="underline" target="_blank">Instagram</a>
+          <a id="fb" class="underline" target="_blank">Facebook</a>
+          <a id="tk" class="underline" target="_blank">TikTok</a>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 ring-gradient">
+        <h3 class="font-bold text-lg mb-4">FAQ</h3>
+        <div class="space-y-3 text-sm text-zinc-300">
+          <div><p class="font-semibold">¿Trabajan con lluvia?</p><p>Tenemos carpa/awning, pero en condiciones extremas podemos reprogramar sin costo.</p></div>
+          <div><p class="font-semibold">¿Hay menú para celíacos/veganos?</p><p>Sí, avísanos en el formulario y lo contemplamos.</p></div>
+          <div><p class="font-semibold">¿Qué incluye el servicio?</p><p>Comida, personal de servicio, utensilios eco y limpieza de área.</p></div>
+          <div><p class="font-semibold">¿Seña/depósito?</p><p>Para reservar fecha pedimos 20% y el resto el día del evento.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 text-center">
+    <h2 class="text-3xl sm:text-4xl font-extrabold">¿Listo para encender tu evento?</h2>
+    <p class="mt-2 text-zinc-300">Escríbenos por WhatsApp y asegura tu fecha.</p>
+    <div class="mt-5">
+      <a id="waFinal" class="btn inline-flex items-center gap-2 rounded-2xl px-6 py-3 bg-rose-600 text-white hover:opacity-90" target="_blank">Reservar por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-amber-500 text-black grid place-items-center">🌮</div>
+          <span class="font-extrabold" id="brandName2">Fuego Rodante</span>
+        </div>
+        <p class="mt-3 text-zinc-400" id="tagline2">Catering & Food Truck para eventos que prenden</p>
+      </div>
+      <div>
+        <p class="font-semibold mb-2">Cobertura</p>
+        <p class="text-zinc-400" id="radius2">Miami-Dade & Broward</p>
+      </div>
+      <div>
+        <p class="font-semibold mb-2">Síguenos</p>
+        <div class="flex items-center gap-3">
+          <a id="ig2" class="underline" target="_blank">Instagram</a>
+          <a id="fb2" class="underline" target="_blank">Facebook</a>
+          <a id="tk2" class="underline" target="_blank">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="py-3 text-center text-xs text-zinc-500">© <span id="year"></span> <span id="brandName3">Fuego Rodante</span>. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- Sticky CTA mobile -->
+  <div class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3">
+    <div class="glass bg-black/60 border border-white/10 rounded-2xl shadow-lg flex items-center justify-between px-4 py-3">
+      <span class="text-sm">Consulta rápida en WhatsApp</span>
+      <a id="waSticky" target="_blank" class="btn rounded-xl px-3 py-2 bg-rose-600 text-white text-sm">Abrir chat</a>
+    </div>
+  </div>
+
+  <script>
+    // Brand paint
+    const setTxt = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
+    setTxt('brandName', BRAND.name); setTxt('brandName2', BRAND.name); setTxt('brandName3', BRAND.name);
+    setTxt('tagline', BRAND.tagline); setTxt('tagline2', BRAND.tagline);
+    setTxt('city', BRAND.city); setTxt('address', BRAND.address); setTxt('phone2', BRAND.phoneDisplay);
+    setTxt('radius', BRAND.serviceRadius); setTxt('radius2', BRAND.serviceRadius);
+    document.getElementById('heroImg').src = BRAND.hero;
+    document.getElementById('capTruck').textContent = BRAND.capacityPerTruck;
+    document.getElementById('capPerTruck').textContent = BRAND.capacityPerTruck;
+    document.getElementById('ig').href = BRAND.instagram; document.getElementById('ig2').href = BRAND.instagram;
+    document.getElementById('fb').href = BRAND.facebook; document.getElementById('fb2').href = BRAND.facebook;
+    document.getElementById('tk').href = BRAND.tiktok; document.getElementById('tk2').href = BRAND.tiktok;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // WhatsApp links
+    const links = ['waTop','waTopMobile','waHero','waFinal','waSticky','waPrecios'];
+    links.forEach(id => { const el = document.getElementById(id); if(el) el.href = waLink(); });
+
+    // Cálculo de capacidad
+    const inpPax = document.getElementById('inpPax');
+    const inpDur = document.getElementById('inpDuracion');
+    const out = document.getElementById('calcOut');
+    function recalc(){
+      const pax = parseInt(inpPax.value||0,10); const h = parseInt(inpDur.value||2,10);
+      if(!pax){ out.textContent = 'Ingresa personas y duración para estimar trucks y staff.'; return; }
+      const perTruckPerTurn = BRAND.capacityPerTruck; // pax por turno
+      const trucks = Math.max(1, Math.ceil(pax / perTruckPerTurn));
+      const staff = Math.max(2, Math.ceil(pax / 45));
+      const turns = h >= 4 ? 2 : 1;
+      out.innerHTML = `Para <b>${pax}</b> pax en <b>${h}h</b>: <b>${trucks}</b> truck(s), <b>${staff}</b> staff aprox. ${turns>1?'Dos turnos recomendados.':''}`;
+    }
+    inpPax?.addEventListener('input', recalc); inpDur?.addEventListener('change', recalc);
+
+    // Form -> WhatsApp
+    document.getElementById('waForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const msg = `Hola, soy ${fd.get('nombre')||''}. Evento el ${fd.get('fecha')||''} en ${fd.get('lugar')||''}. Personas: ${fd.get('pax')||''}. Menú: ${fd.get('menu')||''}. Servicio: ${fd.get('servicio')||''}. ${fd.get('notas')||''} ${BRAND.tastingOffer && (parseInt(fd.get('pax')||0,10) > 50) ? 'Quiero aplicar a degustación gratis.' : ''}`.trim();
+      window.open(waLink(msg), '_blank');
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const backdrop = document.getElementById('menuBackdrop');
+    function openMenu(){ mobileMenu.classList.remove('opacity-0','pointer-events-none','scale-y-0'); mobileMenu.classList.add('opacity-100','scale-y-100'); backdrop.classList.remove('opacity-0','pointer-events-none'); backdrop.classList.add('opacity-100'); menuBtn?.setAttribute('aria-expanded','true'); }
+    function closeMenu(){ mobileMenu.classList.add('opacity-0','pointer-events-none','scale-y-0'); mobileMenu.classList.remove('opacity-100','scale-y-100'); backdrop.classList.add('opacity-0','pointer-events-none'); backdrop.classList.remove('opacity-100'); menuBtn?.setAttribute('aria-expanded','false'); }
+    menuBtn?.addEventListener('click', () => { const expanded = menuBtn.getAttribute('aria-expanded') === 'true'; expanded ? closeMenu() : openMenu(); });
+    backdrop?.addEventListener('click', closeMenu);
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
+    window.addEventListener('resize', ()=>{ if(window.innerWidth >= 640) closeMenu(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForgeFit — Entrenador Personal</title>
+  <meta name="description" content="Entrenamiento personal 1:1 y online. Programas de fuerza, pérdida de peso e hipertrofia. Reserva por WhatsApp. Sesión de evaluación gratis 20 min." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,Inter,'Helvetica Neue',Arial}
+    .glass{backdrop-filter:saturate(1.1) blur(10px)}
+    .card{transition:transform .18s ease, box-shadow .18s ease}
+    .card:hover{transform:translateY(-2px)}
+    .soft-bg{
+      background:
+        radial-gradient(900px 420px at -10% -10%, rgba(56,189,248,.12), transparent 45%),
+        radial-gradient(900px 420px at 110% 0%, rgba(16,185,129,.12), transparent 45%),
+        linear-gradient(180deg,#ffffff 0%,#fcfcfd 60%,#f8fafc 100%);
+    }
+    .ring-soft{box-shadow:0 0 0 1px rgba(2,6,23,.08) inset,0 1px 2px rgba(2,6,23,.06)}
+    .shadow-soft{box-shadow:0 8px 36px rgba(2,6,23,.08)}
+    .chip{border:1px solid rgba(2,6,23,.10)}
+    .btn{transition:transform .12s ease}
+    .btn:active{transform:translateY(1px)}
+  </style>
+  <!-- JSON-LD SEO -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"ForgeFit Coaching",
+    "jobTitle":"Personal Trainer",
+    "telephone":"+1-786-555-0123",
+    "areaServed":"Miami & Online",
+    "sameAs":["https://instagram.com/forgefit.coach","https://tiktok.com/@forgefit.coach"]
+  }
+  </script>
+</head>
+<body class="min-h-screen text-slate-900 soft-bg">
+  <!-- CONFIG -->
+  <script>
+    const BRAND = {
+      name: "ForgeFit Coaching",
+      tagline: "Entrenamiento 1:1 • Online • Resultados medibles",
+      city: "Miami & Online",
+      baseArea: "Miami, FL",
+      phoneDisplay: "+1 (786) 555-0123",
+      whatsappNumber: "17865550123", // solo dígitos
+      instagram: "https://instagram.com/forgefit.coach",
+      tiktok: "https://tiktok.com/@forgefit.coach",
+      hero: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2000&auto=format&fit=crop", // gym
+      offer: "Sesión de evaluación gratis 20 min",
+      modalities: ["Presencial en gimnasio","A domicilio/Outdoor","Online (Zoom)"],
+      areas: ["Brickell","Doral","Wynwood","Coral Gables","Kendall"],
+    };
+    function waLink(msg="Hola, quiero la sesión de evaluación (20 min). Objetivo: [bajar grasa / ganar músculo / rendimiento]. Modalidad: [presencial/online]. ¿Disponibilidad?"){
+      return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+  </script>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl bg-emerald-600 text-white grid place-items-center shadow-soft">🏋️</div>
+        <div class="leading-tight">
+          <div class="font-extrabold" id="brandName">ForgeFit Coaching</div>
+          <div class="text-xs text-slate-600" id="brandTag">Entrenamiento 1:1 • Online</div>
+        </div>
+      </div>
+      <nav class="hidden sm:flex items-center gap-6 text-sm">
+        <a href="#programas" class="hover:underline">Programas</a>
+        <a href="#modalidad" class="hover:underline">Modalidad</a>
+        <a href="#calendario" class="hover:underline">Calendario</a>
+        <a href="#resultados" class="hover:underline">Resultados</a>
+        <a id="waTop" class="inline-flex items-center gap-2 rounded-xl px-4 py-2 bg-emerald-600 text-white shadow-soft" target="_blank">WhatsApp</a>
+      </nav>
+      <button id="menuBtn" class="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-slate-900" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- Mobile Menu -->
+  <div id="menuBackdrop" class="sm:hidden fixed inset-0 bg-black/20 opacity-0 pointer-events-none transition-opacity"></div>
+  <div id="mobileMenu" class="sm:hidden fixed inset-x-0 top-16 z-40 bg-white border-b border-slate-200 shadow-soft origin-top scale-y-0 opacity-0 pointer-events-none transition-all">
+    <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-3 text-base">
+      <a href="#programas" class="py-2">Programas</a>
+      <a href="#modalidad" class="py-2">Modalidad</a>
+      <a href="#calendario" class="py-2">Calendario</a>
+      <a href="#resultados" class="py-2">Resultados</a>
+      <a id="waTopMobile" target="_blank" class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 bg-emerald-600 text-white">WhatsApp</a>
+    </nav>
+  </div>
+
+  <!-- HERO SPLIT -->
+  <section class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 items-center py-12 md:py-16">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full chip bg-white">📍 <span id="city">Miami & Online</span> · Reserva por WhatsApp</div>
+        <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold leading-tight">Resultados reales, método simple</h1>
+        <p class="mt-3 text-lg text-slate-700">Fuerza, pérdida de grasa e hipertrofia con seguimiento semanal y hábitos sostenibles.</p>
+        <div class="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-100 text-emerald-900 px-3 py-1 text-sm" id="offerPill">🎁 Sesión de evaluación gratis 20 min</div>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a id="waHero" class="inline-flex items-center gap-2 rounded-xl px-5 py-3 bg-emerald-600 text-white shadow-soft" target="_blank">Agendar evaluación</a>
+          <a href="#programas" class="inline-flex items-center gap-2 rounded-xl px-5 py-3 border border-slate-200 bg-white">Ver programas</a>
+        </div>
+        <div class="mt-4 flex items-center gap-3 text-sm text-slate-600">
+          <span>⭐️⭐️⭐️⭐️⭐️ 4.9</span>
+          <span>•</span>
+          <span>+120 clientes transformados</span>
+        </div>
+      </div>
+      <div class="relative">
+        <img id="heroImg" class="w-full aspect-[4/3] object-cover rounded-2xl shadow-soft" alt="Entrenamiento personal" />
+        <div class="absolute -bottom-4 -left-4 bg-white rounded-xl px-3 py-2 text-sm border border-slate-200 shadow-soft">Cupos esta semana disponibles</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMAS -->
+  <section id="programas" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Programas</h2>
+      <a href="#calendario" class="text-sm underline">Reservar</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card ring-soft rounded-2xl bg-white p-6">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Pérdida de grasa</h3><span class="text-sm text-slate-600">8–12 semanas</span></div>
+        <p class="mt-2 text-sm text-slate-700">Plan de fuerza + HIIT, educación nutricional y hábitos.</p>
+        <ul class="mt-3 text-sm text-slate-700 list-disc list-inside space-y-1">
+          <li>3–4 sesiones/semana</li>
+          <li>Macros y guía de comidas</li>
+          <li>Check-in semanal</li>
+        </ul>
+        <a class="mt-4 inline-flex rounded-xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Me interesa el programa de pérdida de grasa'),'_blank');return false;">Quiero este</a>
+      </div>
+      <div class="card ring-soft rounded-2xl bg-white p-6">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Fuerza & rendimiento</h3><span class="text-sm text-slate-600">12 semanas</span></div>
+        <p class="mt-2 text-sm text-slate-700">Levantamientos básicos, progresión y técnica.</p>
+        <ul class="mt-3 text-sm text-slate-700 list-disc list-inside space-y-1">
+          <li>2–4 sesiones/semana</li>
+          <li>Corrección técnica</li>
+          <li>Plan progresivo</li>
+        </ul>
+        <a class="mt-4 inline-flex rounded-xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Me interesa el programa de fuerza'),'_blank');return false;">Quiero este</a>
+      </div>
+      <div class="card ring-soft rounded-2xl bg-white p-6">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Hipertrofia</h3><span class="text-sm text-slate-600">12–16 semanas</span></div>
+        <p class="mt-2 text-sm text-slate-700">Volumen inteligente, técnica y recuperación.</p>
+        <ul class="mt-3 text-sm text-slate-700 list-disc list-inside space-y-1">
+          <li>3–5 sesiones/semana</li>
+          <li>Periodización</li>
+          <li>Soporte de hábitos</li>
+        </ul>
+        <a class="mt-4 inline-flex rounded-xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Me interesa el programa de hipertrofia'),'_blank');return false;">Quiero este</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALIDAD -->
+  <section id="modalidad" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Modalidad</h2>
+      <a href="#resultados" class="text-sm underline">Ver resultados</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card ring-soft rounded-2xl bg-white p-6">
+        <h3 class="font-semibold mb-1">Presencial</h3>
+        <p class="text-sm text-slate-700">En gimnasio asociado o a domicilio/outdoor.</p>
+        <div id="areasWrap" class="mt-3 flex flex-wrap gap-2"></div>
+      </div>
+      <div class="card ring-soft rounded-2xl bg-white p-6">
+        <h3 class="font-semibold mb-1">Online (Zoom)</h3>
+        <p class="text-sm text-slate-700">Programación semanal, feedback de técnica por video.</p>
+      </div>
+      <div class="card ring-soft rounded-2xl bg-white p-6">
+        <h3 class="font-semibold mb-1">Seguimiento</h3>
+        <p class="text-sm text-slate-700">Check-in semanal, métricas y ajustes. Envía videos por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDARIO / RESERVA -->
+  <section id="calendario" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft">
+        <h3 class="font-bold text-lg mb-2">Oferta activa</h3>
+        <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-100 text-emerald-900" id="offerBadge">🎁 Sesión de evaluación gratis 20 min</div>
+        <p class="text-sm text-slate-700 mt-2">Válida para nuevos clientes. Sujeta a disponibilidad.</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft">
+        <h3 class="font-bold text-lg mb-4">🗓️ Agenda / Consulta</h3>
+        <form id="waForm" class="grid gap-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="border border-slate-200 bg-white rounded-xl px-3 py-2" placeholder="Nombre" name="nombre" required />
+            <input class="border border-slate-200 bg-white rounded-xl px-3 py-2" placeholder="Fecha preferida" name="fecha" type="date" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <select class="border border-slate-200 bg-white rounded-xl px-3 py-2" name="programa">
+              <option>Pérdida de grasa</option>
+              <option>Fuerza & rendimiento</option>
+              <option>Hipertrofia</option>
+            </select>
+            <select class="border border-slate-200 bg-white rounded-xl px-3 py-2" name="modalidad">
+              <option>Presencial</option>
+              <option>Online</option>
+            </select>
+          </div>
+          <input class="border border-slate-200 bg-white rounded-xl px-3 py-2" placeholder="Barrio/Área (si presencial)" name="barrio" />
+          <textarea class="border border-slate-200 bg-white rounded-xl px-3 py-2 min-h-[90px]" placeholder="Objetivo (p.ej., -6kg en 12 semanas, mejorar técnica de sentadilla)" name="objetivo"></textarea>
+          <button class="rounded-2xl px-5 py-3 bg-emerald-600 text-white shadow-soft" type="submit">Agendar por WhatsApp</button>
+          <p class="text-xs text-slate-600">Abriremos WhatsApp con tu mensaje prellenado.</p>
+        </form>
+      </div>
+    </div>
+    <div class="mt-8 rounded-2xl overflow-hidden">
+      <div class="aspect-[16/9] w-full">
+        <!-- Reemplaza con tu Calendly/Google Calendar embed -->
+        <iframe src="https://calendar.google.com/calendar/embed?src=placeholder%40example.com&ctz=America%2FNew_York" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS / MÉTRICAS -->
+  <section id="resultados" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Resultados</h2>
+      <a id="waRes" class="text-sm underline" target="_blank">Quiero empezar</a>
+    </div>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft text-center">
+        <p class="text-4xl font-extrabold">-6.4kg</p>
+        <p class="text-sm text-slate-700">promedio en 12 semanas*</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft text-center">
+        <p class="text-4xl font-extrabold">+21%</p>
+        <p class="text-sm text-slate-700">mejora fuerza 5RM</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft text-center">
+        <p class="text-4xl font-extrabold">94%</p>
+        <p class="text-sm text-slate-700">cumple objetivo</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft text-center">
+        <p class="text-4xl font-extrabold">4.9★</p>
+        <p class="text-sm text-slate-700">satisfacción</p>
+      </div>
+    </div>
+    <p class="mt-3 text-xs text-slate-600">*Resultados estimados de clientes que siguieron el plan. Pueden variar según adherencia y estado inicial.</p>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft"><div>★★★★★</div><p class="mt-3 text-slate-800">“Bajé 8kg sin pasar hambre y ahora hago sentadilla con mi peso corporal.”</p><p class="mt-4 text-sm text-slate-600">— Sofía M.</p></div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft"><div>★★★★★</div><p class="mt-3 text-slate-800">“Mejoré mi técnica y subí 25% en press banca en 10 semanas.”</p><p class="mt-4 text-sm text-slate-600">— Javier R.</p></div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft"><div>★★★★★</div><p class="mt-3 text-slate-800">“El seguimiento semanal me mantuvo constante. Muy recomendado.”</p><p class="mt-4 text-sm text-slate-600">— Camila G.</p></div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section id="planes" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Planes</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card ring-soft rounded-2xl bg-white p-6">
+        <h3 class="font-semibold">Básico</h3>
+        <p class="text-sm text-slate-700 mt-1">2 sesiones/semana • Seguimiento básico</p>
+        <p class="mt-3 text-2xl font-extrabold">$199<span class="text-sm font-normal text-slate-600">/mes</span></p>
+        <a class="mt-4 inline-flex rounded-xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Quiero el plan Básico'),'_blank');return false;">Elegir</a>
+      </div>
+      <div class="card ring-soft rounded-2xl bg-white p-6 border-2 border-emerald-600/60">
+        <div class="inline-flex items-center gap-2 mb-1 text-emerald-700 text-xs font-bold uppercase">Popular</div>
+        <h3 class="font-semibold">Plus</h3>
+        <p class="text-sm text-slate-700 mt-1">3 sesiones/semana • Check-in semanal • Plan nutricional</p>
+        <p class="mt-3 text-2xl font-extrabold">$289<span class="text-sm font-normal text-slate-600">/mes</span></p>
+        <a class="mt-4 inline-flex rounded-xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Quiero el plan Plus'),'_blank');return false;">Elegir</a>
+      </div>
+      <div class="card ring-soft rounded-2xl bg-white p-6">
+        <h3 class="font-semibold">Elite</h3>
+        <p class="text-sm text-slate-700 mt-1">4–5 sesiones/semana • Feedback de técnica ilimitado</p>
+        <p class="mt-3 text-2xl font-extrabold">$399<span class="text-sm font-normal text-slate-600">/mes</span></p>
+        <a class="mt-4 inline-flex rounded-xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Quiero el plan Elite'),'_blank');return false;">Elegir</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 text-center">
+    <h2 class="text-3xl sm:text-4xl font-extrabold">¿Listo para empezar?</h2>
+    <p class="mt-2 text-slate-700">Escríbenos por WhatsApp y asegura tu evaluación esta semana.</p>
+    <div class="mt-5">
+      <a id="waFinal" class="inline-flex items-center gap-2 rounded-xl px-6 py-3 bg-emerald-600 text-white shadow-soft" target="_blank">Agendar por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200/80 bg-white/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white grid place-items-center">🏋️</div>
+          <span class="font-extrabold" id="brandName2">ForgeFit Coaching</span>
+        </div>
+        <p class="mt-3 text-slate-600" id="tagline2">Entrenamiento 1:1 • Online • Resultados medibles</p>
+      </div>
+      <div>
+        <p class="font-semibold mb-2">Cobertura</p>
+        <p class="text-slate-600" id="radius2">Miami & Online</p>
+      </div>
+      <div>
+        <p class="font-semibold mb-2">Síguenos</p>
+        <div class="flex items-center gap-3">
+          <a id="ig" class="underline" target="_blank">Instagram</a>
+          <a id="tk" class="underline" target="_blank">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="py-3 text-center text-xs text-slate-500">© <span id="year"></span> <span id="brandName3">ForgeFit Coaching</span>. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- Sticky CTA mobile -->
+  <div class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3">
+    <div class="glass bg-white border border-slate-200 rounded-2xl shadow-soft flex items-center justify-between px-4 py-3">
+      <span class="text-sm">Evaluación gratis • WhatsApp</span>
+      <a id="waSticky" target="_blank" class="rounded-xl px-3 py-2 bg-emerald-600 text-white text-sm">Abrir chat</a>
+    </div>
+  </div>
+
+  <script>
+    // Branding
+    const setTxt=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=v;};
+    setTxt('brandName',BRAND.name); setTxt('brandName2',BRAND.name); setTxt('brandName3',BRAND.name); setTxt('brandTag',BRAND.tagline);
+    setTxt('city',BRAND.city); setTxt('radius2',BRAND.city); setTxt('tagline2',BRAND.tagline);
+    const hero=document.getElementById('heroImg'); hero.src=BRAND.hero; hero.onerror=()=>{hero.src='https://placehold.co/1200x900?text=ForgeFit'};
+    document.getElementById('ig').href=BRAND.instagram; document.getElementById('tk').href=BRAND.tiktok;
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    // Chips de áreas
+    const areasWrap=document.getElementById('areasWrap');
+    if(areasWrap){ BRAND.areas.forEach(a=>{ const span=document.createElement('span'); span.className='px-3 py-1 rounded-full bg-white border border-slate-200 text-sm'; span.textContent=a; areasWrap.appendChild(span); }); }
+
+    // Oferta
+    const offerEls=['offerPill','offerBadge']; offerEls.forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='🎁 ' + BRAND.offer; });
+
+    // WhatsApp links
+    ['waTop','waTopMobile','waHero','waFinal','waSticky','waRes'].forEach(id=>{ const el=document.getElementById(id); if(el) el.href=waLink(); });
+
+    // Form -> WhatsApp
+    document.getElementById('waForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd=new FormData(e.target);
+      const msg = `Hola, soy ${fd.get('nombre')||''}. Quiero evaluación (20 min). Programa: ${fd.get('programa')||''}. Modalidad: ${fd.get('modalidad')||''}. Área: ${fd.get('barrio')||''}. Fecha: ${fd.get('fecha')||''}. Objetivo: ${fd.get('objetivo')||''}`.trim();
+      window.open(waLink(msg),'_blank');
+    });
+
+    // Mobile menu toggle + a11y
+    const menuBtn=document.getElementById('menuBtn'); const mobileMenu=document.getElementById('mobileMenu'); const backdrop=document.getElementById('menuBackdrop');
+    function openMenu(){ mobileMenu.classList.remove('opacity-0','pointer-events-none','scale-y-0'); mobileMenu.classList.add('opacity-100','scale-y-100'); backdrop.classList.remove('opacity-0','pointer-events-none'); backdrop.classList.add('opacity-100'); menuBtn?.setAttribute('aria-expanded','true'); }
+    function closeMenu(){ mobileMenu.classList.add('opacity-0','pointer-events-none','scale-y-0'); mobileMenu.classList.remove('opacity-100','scale-y-100'); backdrop.classList.add('opacity-0','pointer-events-none'); backdrop.classList.remove('opacity-100'); menuBtn?.setAttribute('aria-expanded','false'); }
+    menuBtn?.addEventListener('click', () => { const expanded = menuBtn.getAttribute('aria-expanded') === 'true'; expanded ? closeMenu() : openMenu(); });
+    backdrop?.addEventListener('click', closeMenu); mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
+    window.addEventListener('resize', ()=>{ if(window.innerWidth >= 640) closeMenu(); });
+  </script>
+</body>
+</html>

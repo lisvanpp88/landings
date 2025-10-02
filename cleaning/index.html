@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Limpieza Residencial y de Mudanzas — Brillo a Domicilio</title>
+  <meta name="description" content="Limpieza residencial, profunda y de mudanzas. Vamos a tu casa u oficina. Cotiza por WhatsApp en segundos." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .hover-card{transition:transform .25s ease, box-shadow .25s ease}
+    .hover-card:hover{transform:translateY(-2px)}
+    .glass{backdrop-filter:saturate(1.3) blur(8px);}
+    .bg-radial{background:radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.12), transparent 50%), radial-gradient(1200px 600px at 110% 10%, rgba(14,165,233,.12), transparent 50%)}
+  </style>
+  <!-- JSON-LD SEO -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"CleaningService",
+    "name":"Brillo a Domicilio",
+    "areaServed":"Miami-Dade, FL",
+    "telephone":"+1-786-555-0123",
+    "sameAs":["https://instagram.com/tu_limpieza","https://facebook.com/tu_limpieza"]
+  }
+  </script>
+</head>
+<body class="min-h-screen bg-zinc-50 text-zinc-900 bg-radial">
+  <!-- CONFIG RÁPIDA -->
+  <script>
+    const BRAND = {
+      name: "Brillo a Domicilio",
+      tagline: "Limpieza residencial y de mudanzas. Rápido, fiable, impecable.",
+      city: "Miami-Dade, FL",
+      baseArea: "Miami, FL",
+      phoneDisplay: "+1 (786) 555-0123",
+      whatsappNumber: "17865550123", // solo dígitos con código de país
+      instagram: "https://instagram.com/tu_limpieza",
+      facebook: "https://facebook.com/tu_limpieza",
+      hero: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=2069&auto=format&fit=crop", // persona limpiando
+      serviceAreas: ["Miami","Doral","Hialeah","Kendall","Coral Gables","Sweetwater"],
+      ecoFriendly: true,
+      insured: true
+    };
+    function waLink(msg="Hola, quiero una limpieza [tipo: residencial / profunda / mudanza]. Dirección: [tu dirección]. Dormitorios: [n], Baños: [n]. ¿Precio y primer horario disponible?"){
+      const encoded = encodeURIComponent(msg);
+      return `https://wa.me/${BRAND.whatsappNumber}?text=${encoded}`;
+    }
+  </script>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 backdrop-blur glass bg-white/60 border-b">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-2xl bg-indigo-600 text-white grid place-items-center shadow">🧼</div>
+        <span class="font-bold" id="brandName">Brillo a Domicilio</span>
+      </div>
+      <nav class="hidden sm:flex items-center gap-4 text-sm">
+        <a href="#servicios" class="hover:underline">Servicios</a>
+        <a href="#paquetes" class="hover:underline">Paquetes</a>
+        <a href="#precios" class="hover:underline">Precios</a>
+        <a href="#zonas" class="hover:underline">Zonas</a>
+        <a id="waTop" class="inline-flex items-center gap-2 rounded-2xl px-4 py-2 bg-emerald-600 text-white hover:opacity-90" target="_blank">WhatsApp</a>
+      </nav>
+      <button id="menuBtn" class="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-zinc-200 bg-white text-zinc-700" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <!-- Mobile Menu / Drawer -->
+  <div id="menuBackdrop" class="sm:hidden fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity"></div>
+  <div id="mobileMenu" class="sm:hidden fixed inset-x-0 top-16 z-40 bg-white border-b shadow-md origin-top scale-y-0 opacity-0 pointer-events-none transition-all transform">
+    <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-3 text-base">
+      <a href="#servicios" class="py-2">Servicios</a>
+      <a href="#paquetes" class="py-2">Paquetes</a>
+      <a href="#precios" class="py-2">Precios</a>
+      <a href="#zonas" class="py-2">Zonas</a>
+      <a id="waTopMobile" target="_blank" class="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 bg-emerald-600 text-white">WhatsApp</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <img id="heroImg" alt="Equipo de limpieza" class="w-full h-[70vh] object-cover object-center" />
+    <div class="absolute inset-0 bg-gradient-to-t from-indigo-900/70 via-indigo-900/10 to-transparent"></div>
+    <div class="absolute inset-0 max-w-6xl mx-auto px-4 sm:px-6 flex items-end pb-14">
+      <div class="text-white max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 mb-4">
+          <span class="text-sm" id="city">Miami-Dade, FL</span>
+        </div>
+        <h1 id="tagline" class="text-4xl sm:text-6xl font-extrabold leading-tight">Limpieza impecable sin moverte de casa</h1>
+        <p class="mt-3 text-lg text-white/90">Residencial · Profunda · Mudanzas. Reserva por WhatsApp en segundos.</p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a id="waHero" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-emerald-600 text-white hover:opacity-90" target="_blank">Cotizar por WhatsApp</a>
+          <a href="#paquetes" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-white/90 text-zinc-900 hover:bg-white">Ver paquetes</a>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3 text-white/80 text-sm">
+          <span class="inline-flex items-center gap-1">⭐️⭐️⭐️⭐️⭐️ 5.0</span>
+          <span class="opacity-80">Seguro y garantizado</span>
+          <span class="opacity-80">{eco}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPS -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+      <div class="hover-card rounded-2xl bg-white p-5 border flex items-center gap-3">🧽 <span class="text-sm font-medium">Profunda y detallada</span></div>
+      <div class="hover-card rounded-2xl bg-white p-5 border flex items-center gap-3">⏱️ <span class="text-sm font-medium">Horarios puntuales</span></div>
+      <div class="hover-card rounded-2xl bg-white p-5 border flex items-center gap-3">🧴 <span class="text-sm font-medium">Productos {eco2}</span></div>
+      <div class="hover-card rounded-2xl bg-white p-5 border flex items-center gap-3">🛡️ <span class="text-sm font-medium">{insured}</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servicios" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold">Servicios</h2>
+      <a href="#precios" class="text-sm underline">Ver precios</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="hover-card rounded-2xl bg-white p-6 border">
+        <h3 class="font-semibold text-lg mb-2">Residencial estándar</h3>
+        <ul class="list-disc list-inside text-sm text-zinc-600 space-y-1">
+          <li>Polvo, superficies, aspirado y trapeado</li>
+          <li>Cocina y baños (exterior de electrodomésticos)</li>
+          <li>Recámaras y áreas comunes</li>
+        </ul>
+      </div>
+      <div class="hover-card rounded-2xl bg-white p-6 border ring-2 ring-indigo-500">
+        <h3 class="font-semibold text-lg mb-2">Limpieza profunda</h3>
+        <ul class="list-disc list-inside text-sm text-zinc-600 space-y-1">
+          <li>Todo lo de estándar</li>
+          <li>Baseboards, marcos, detrás de muebles</li>
+          <li>Desengrasado de cocina, baños a fondo</li>
+        </ul>
+      </div>
+      <div class="hover-card rounded-2xl bg-white p-6 border">
+        <h3 class="font-semibold text-lg mb-2">Mudanzas (move-in/out)</h3>
+        <ul class="list-disc list-inside text-sm text-zinc-600 space-y-1">
+          <li>Interiores de gabinetes y closets</li>
+          <li>Interior de horno/refrigerador (opcional)</li>
+          <li>Preparación para entrega/recibo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-6 grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-semibold mb-2">Extras</h3>
+        <ul class="text-sm text-zinc-600 space-y-1">
+          <li>Horno / Refrigerador — $25 c/u</li>
+          <li>Ventanas interiores — desde $35</li>
+          <li>Balcón / Patio — desde $20</li>
+          <li>Post-obra (consulta)</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-semibold mb-2">Frecuencia</h3>
+        <p class="text-sm text-zinc-600">Única vez · Semanal · Quincenal · Mensual</p>
+      </div>
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-semibold mb-2">Suministros y equipo</h3>
+        <p class="text-sm text-zinc-600">Llevamos todo lo necesario. ¿Prefieres tus productos? ¡También podemos!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES / PRICING PREVIEW -->
+  <section id="paquetes" class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Paquetes sugeridos</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="hover-card rounded-2xl bg-white p-6 border">
+        <div class="flex items-center justify-between mb-2"><p class="font-semibold">1 hab / 1 baño</p><span class="font-extrabold">$99</span></div>
+        <p class="text-xs text-zinc-500">Residencial estándar</p>
+        <a class="mt-4 inline-flex rounded-2xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('1 hab / 1 baño — Limpieza estándar. Dirección: [tu dirección].'),'_blank');return false;">Elegir</a>
+      </div>
+      <div class="hover-card rounded-2xl bg-white p-6 border ring-2 ring-indigo-500">
+        <div class="flex items-center justify-between mb-2"><p class="font-semibold">2 hab / 2 baños</p><span class="font-extrabold">$149</span></div>
+        <p class="text-xs text-zinc-500">Limpieza profunda</p>
+        <a class="mt-4 inline-flex rounded-2xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('2 hab / 2 baños — Limpieza profunda. Dirección: [tu dirección].'),'_blank');return false;">Elegir</a>
+      </div>
+      <div class="hover-card rounded-2xl bg-white p-6 border">
+        <div class="flex items-center justify-between mb-2"><p class="font-semibold">Mudanza (hasta 1200 ft²)</p><span class="font-extrabold">$199</span></div>
+        <p class="text-xs text-zinc-500">Move-in/out</p>
+        <a class="mt-4 inline-flex rounded-2xl px-4 py-2 bg-emerald-600 text-white" target="_blank" href="#" onclick="window.open(waLink('Mudanza — hasta 1200 ft². Dirección: [tu dirección].'),'_blank');return false;">Elegir</a>
+      </div>
+    </div>
+    <p class="mt-3 text-xs text-zinc-500">Precios orientativos. El total puede variar por metraje/condición. Confirma por WhatsApp.</p>
+  </section>
+
+  <!-- PRICES & BOOKING -->
+  <section id="precios" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-bold text-lg mb-4">💰 Tabla rápida</h3>
+        <ul class="divide-y">
+          <li class="flex items-center justify-between py-3"><div><p class="font-medium">Estándar (hasta 2 hab)</p><p class="text-xs text-zinc-500">Rutina completa</p></div><span class="font-bold">$99–$149</span></li>
+          <li class="flex items-center justify-between py-3"><div><p class="font-medium">Profunda</p><p class="text-xs text-zinc-500">Detallada + cocina/baños a fondo</p></div><span class="font-bold">$149–$229</span></li>
+          <li class="flex items-center justify-between py-3"><div><p class="font-medium">Mudanza</p><p class="text-xs text-zinc-500">Vacío / entrega</p></div><span class="font-bold">$199–$349</span></li>
+        </ul>
+        <div class="mt-5"><a id="waPrecios" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-emerald-600 text-white hover:opacity-90" target="_blank">Reservar por WhatsApp</a></div>
+        <p class="mt-3 text-xs text-zinc-500">*Confirmación de precio exacto por WhatsApp según metraje y estado.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-bold text-lg mb-4">🗓️ Agenda rápida</h3>
+        <form id="waForm" class="grid gap-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="border rounded-xl px-3 py-2" placeholder="Nombre" name="nombre" required />
+            <input class="border rounded-xl px-3 py-2" placeholder="Fecha preferida" name="fecha" type="date" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <select class="border rounded-xl px-3 py-2" name="tipo">
+              <option>Residencial</option>
+              <option>Profunda</option>
+              <option>Mudanza</option>
+            </select>
+            <select class="border rounded-xl px-3 py-2" name="frecuencia">
+              <option>Única vez</option>
+              <option>Semanal</option>
+              <option>Quincenal</option>
+              <option>Mensual</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input class="border rounded-xl px-3 py-2" placeholder="Dormitorios" name="beds" type="number" min="0" />
+            <input class="border rounded-xl px-3 py-2" placeholder="Baños" name="baths" type="number" min="0" />
+            <input class="border rounded-xl px-3 py-2" placeholder="Metros/ft² aprox" name="metros" />
+          </div>
+          <input class="border rounded-xl px-3 py-2" placeholder="Dirección" name="direccion" />
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="border rounded-xl px-3 py-2" placeholder="Extras (horno, refri, ventanas)" name="extras" />
+            <input class="border rounded-xl px-3 py-2" placeholder="Horario preferido (mañana/tarde)" name="horario" />
+          </div>
+          <textarea class="border rounded-xl px-3 py-2 min-h-[90px]" placeholder="Notas (mascotas, estacionamiento, etc.)" name="notas"></textarea>
+          <button class="rounded-2xl px-5 py-3 bg-indigo-600 text-white hover:opacity-90" type="submit">Enviar por WhatsApp</button>
+          <p class="text-xs text-zinc-500">Se abrirá WhatsApp con tu mensaje pre-llenado.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREAS -->
+  <section id="zonas" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold">Zonas de servicio</h2>
+      <a id="waZonas" class="text-sm underline" target="_blank">¿Fuera del área? Escríbenos</a>
+    </div>
+    <div id="areasWrap" class="flex flex-wrap gap-2"></div>
+    <div class="mt-6 rounded-2xl overflow-hidden">
+      <div class="aspect-[16/9] w-full">
+        <iframe
+          src="https://www.google.com/maps?q=Miami,+FL&output=embed"
+          class="w-full h-full border-0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex items-end justify-between mb-6"><h2 class="text-2xl sm:text-3xl font-bold">Reseñas</h2><div class="text-sm text-zinc-500">5.0 promedio</div></div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white border p-6"><div>★★★★★</div><p class="mt-3 text-zinc-700">“Llegaron puntuales y dejaron el depto impecable. ¡Los volveré a llamar!”</p><p class="mt-4 text-sm font-medium">Laura C.</p></div>
+      <div class="rounded-2xl bg-white border p-6"><div>★★★★★</div><p class="mt-3 text-zinc-700">“Mudanza sin estrés, limpiaron gabinetes y horno. Todo listo para entregar.”</p><p class="mt-4 text-sm font-medium">Martín R.</p></div>
+      <div class="rounded-2xl bg-white border p-6"><div>★★★★★</div><p class="mt-3 text-zinc-700">“Me encantó que usan productos eco y huelen rico.”</p><p class="mt-4 text-sm font-medium">Ana P.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Preguntas frecuentes</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white border p-6"><h4 class="font-semibold mb-2">¿Traen materiales y equipo?</h4><p class="text-sm text-zinc-600">Sí, llevamos todo. Si prefieres tus productos, avísanos.</p></div>
+      <div class="rounded-2xl bg-white border p-6"><h4 class="font-semibold mb-2">¿Qué no se incluye?</h4><p class="text-sm text-zinc-600">Áreas peligrosas, trabajos en altura, plagas o residuos bio.</p></div>
+      <div class="rounded-2xl bg-white border p-6"><h4 class="font-semibold mb-2">¿Política de cancelación?</h4><p class="text-sm text-zinc-600">Hasta 24h antes sin costo. El mismo día: 50%.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
+    <h2 class="text-3xl font-extrabold">¿Listo para estrenar limpieza?</h2>
+    <p class="mt-2 text-zinc-600">Escríbenos por WhatsApp y asegura tu horario.</p>
+    <div class="mt-5">
+      <a id="waFinal" class="inline-flex items-center gap-2 rounded-2xl px-6 py-3 bg-emerald-600 text-white hover:opacity-90" target="_blank">Reservar ahora por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid md:grid-cols-3 gap-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white grid place-items-center">🧼</div>
+          <span class="font-bold" id="brandName2">Brillo a Domicilio</span>
+        </div>
+        <p class="mt-3 text-sm text-zinc-600" id="tagline2">Limpieza residencial y de mudanzas. Rápido, fiable, impecable.</p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold mb-2">Contacto</p>
+        <p class="text-zinc-600" id="baseArea">Base: Miami, FL</p>
+        <p class="text-zinc-600" id="phone2">Tel: +1 (786) 555-0123</p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold mb-2">Síguenos</p>
+        <div class="flex items-center gap-3">
+          <a id="ig" class="underline" target="_blank">Instagram</a>
+          <a id="fb" class="underline" target="_blank">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="py-3 text-center text-xs text-zinc-500">© <span id="year"></span> <span id="brandName3">Brillo a Domicilio</span>. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- Sticky CTA mobile -->
+  <div class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3">
+    <div class="glass bg-white/80 border rounded-2xl shadow-lg flex items-center justify-between px-4 py-3">
+      <span class="text-sm font-medium">¿Necesitas una cotización rápida?</span>
+      <a id="waSticky" target="_blank" class="rounded-xl px-3 py-2 bg-emerald-600 text-white text-sm">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp desktop -->
+  <a id="waFloat" target="_blank" class="hidden sm:flex fixed right-4 bottom-6 rounded-full shadow-lg bg-emerald-500 text-white px-4 py-3 items-center gap-2 hover:scale-[1.02] transition">💬 WhatsApp</a>
+
+  <script>
+    // Textos dinámicos en hero segun BRAND
+    document.getElementById('brandName').textContent = BRAND.name;
+    document.getElementById('brandName2').textContent = BRAND.name;
+    document.getElementById('brandName3').textContent = BRAND.name;
+    document.getElementById('tagline').textContent = BRAND.tagline;
+    document.getElementById('tagline2').textContent = BRAND.tagline;
+    document.getElementById('city').textContent = BRAND.city;
+    document.getElementById('baseArea').textContent = 'Base: ' + BRAND.baseArea;
+    document.getElementById('phone2').textContent = 'Tel: ' + BRAND.phoneDisplay;
+    document.getElementById('ig').href = BRAND.instagram;
+    document.getElementById('fb').href = BRAND.facebook;
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const hero = document.getElementById('heroImg');
+    hero.src = BRAND.hero;
+
+    // Eco & seguro labels
+    const ecoTxt = BRAND.ecoFriendly ? 'eco-amigables' : 'de calidad';
+    const insuredTxt = BRAND.insured ? 'Asegurados y de confianza' : 'Equipo profesional';
+    document.body.innerHTML = document.body.innerHTML.replace('{eco}', BRAND.ecoFriendly ? 'Eco-friendly' : 'Productos de calidad');
+    document.body.innerHTML = document.body.innerHTML.replace('{eco2}', ecoTxt);
+    document.body.innerHTML = document.body.innerHTML.replace('{insured}', insuredTxt);
+
+    // Zonas chips
+    const areasWrap = document.getElementById('areasWrap');
+    BRAND.serviceAreas.forEach(a => {
+      const span = document.createElement('span');
+      span.className = 'px-3 py-1 rounded-full bg-white border text-sm';
+      span.textContent = a;
+      areasWrap.appendChild(span);
+    });
+
+    // WhatsApp links
+    const links = ['waTop','waTopMobile','waHero','waPrecios','waFinal','waFloat','waZonas','waSticky'];
+    links.forEach(id => { const el = document.getElementById(id); if(el) el.href = waLink(); });
+
+    // Form -> WhatsApp
+    document.getElementById('waForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const msg = `Hola, soy ${fd.get('nombre')||''}. Tipo: ${fd.get('tipo')||''}. Frecuencia: ${fd.get('frecuencia')||''}. ${fd.get('beds')||''} dormitorios, ${fd.get('baths')||''} baños. Tamaño: ${fd.get('metros')||''}. Dirección: ${fd.get('direccion')||''}. Extras: ${fd.get('extras')||''}. Horario: ${fd.get('horario')||''}. Fecha: ${fd.get('fecha')||''}. ${fd.get('notas')||''}`.trim();
+      window.open(waLink(msg), '_blank');
+    });
+
+    // ----- Mobile menu toggle -----
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const backdrop = document.getElementById('menuBackdrop');
+
+    function openMenu(){
+      mobileMenu.classList.remove('opacity-0','pointer-events-none','scale-y-0');
+      mobileMenu.classList.add('opacity-100','scale-y-100');
+      backdrop.classList.remove('opacity-0','pointer-events-none');
+      backdrop.classList.add('opacity-100');
+      menuBtn?.setAttribute('aria-expanded','true');
+    }
+    function closeMenu(){
+      mobileMenu.classList.add('opacity-0','pointer-events-none','scale-y-0');
+      mobileMenu.classList.remove('opacity-100','scale-y-100');
+      backdrop.classList.add('opacity-0','pointer-events-none');
+      backdrop.classList.remove('opacity-100');
+      menuBtn?.setAttribute('aria-expanded','false');
+    }
+    menuBtn?.addEventListener('click', () => { const expanded = menuBtn.getAttribute('aria-expanded') === 'true'; expanded ? closeMenu() : openMenu(); });
+    backdrop?.addEventListener('click', closeMenu);
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
+    window.addEventListener('resize', ()=>{ if(window.innerWidth >= 640) closeMenu(); });
+  </script>
+</body>
+</html>

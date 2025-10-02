@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barbería El Estilo — Cortes con actitud</title>
+  <meta name="description" content="Cortes con actitud. Barba con precisión. Agenda por WhatsApp en segundos." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Suave animación en hover */
+    .hover-card{transition:transform .25s ease, box-shadow .25s ease}
+    .hover-card:hover{transform:translateY(-2px)}
+  </style>
+  <!-- JSON-LD SEO -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Barbershop",
+    "name":"Barbería El Estilo",
+    "address":{"@type":"PostalAddress","streetAddress":"1234 NW 7th Ave","addressLocality":"Miami","addressRegion":"FL","postalCode":"33136","addressCountry":"US"},
+    "telephone":"+1-786-555-0123",
+    "sameAs":["https://instagram.com/tu_barberia","https://facebook.com/tu_barberia"]
+  }
+  </script>
+</head>
+<body class="min-h-screen bg-zinc-50 text-zinc-900">
+  <!-- CONFIG RÁPIDA -->
+  <script>
+    const BRAND = {
+      name: "Barbería El Estilo",
+      tagline: "Cortes con actitud. Barba con precisión.",
+      city: "Miami, FL",
+      address: "1234 NW 7th Ave, Miami, FL 33136",
+      phoneDisplay: "+1 (786) 555-0123",
+      whatsappNumber: "17865550123", // solo dígitos con código de país
+      instagram: "https://instagram.com/tu_barberia",
+      facebook: "https://facebook.com/tu_barberia",
+      hero: "barber_banner.jpg"
+    };
+    function waLink(msg="Hola, vengo desde tu web — quiero agendar una cita"){
+      const encoded = encodeURIComponent(msg);
+      return `https://wa.me/${BRAND.whatsappNumber}?text=${encoded}`;
+    }
+  </script>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-2xl bg-zinc-900 text-white grid place-items-center shadow">✂️</div>
+        <span class="font-bold" id="brandName">Barbería El Estilo</span>
+      </div>
+      <nav class="hidden sm:flex items-center gap-4 text-sm">
+        <a href="#servicios" class="hover:underline">Servicios</a>
+        <a href="#galeria" class="hover:underline">Galería</a>
+        <a href="#precios" class="hover:underline">Precios</a>
+        <a href="#horarios" class="hover:underline">Horarios</a>
+        <a id="waTop" class="inline-flex items-center gap-2 rounded-2xl px-4 py-2 bg-emerald-600 text-white hover:opacity-90" target="_blank">WhatsApp</a>
+      </nav>
+      <button id="menuBtn" class="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-zinc-200 bg-white text-zinc-700" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu / Drawer -->
+    <div id="menuBackdrop" class="sm:hidden fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity"></div>
+    <div id="mobileMenu" class="sm:hidden fixed inset-x-0 top-16 z-40 bg-white border-b shadow-md origin-top scale-y-0 opacity-0 pointer-events-none transition-all transform">
+        <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-3 text-base">
+        <a href="#servicios" class="py-2">Servicios</a>
+        <a href="#galeria" class="py-2">Galería</a>
+        <a href="#precios" class="py-2">Precios</a>
+        <a href="#horarios" class="py-2">Horarios</a>
+        <a id="waTopMobile" target="_blank" class="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 bg-emerald-600 text-white">WhatsApp</a>
+        </nav>
+    </div>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <img id="heroImg" alt="Barbero trabajando" class="w-full h-[68vh] object-cover object-center" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+    <div class="absolute inset-0 max-w-6xl mx-auto px-4 sm:px-6 flex items-end pb-14">
+      <div class="text-white max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 mb-4">
+          <span class="text-sm" id="city">Miami, FL</span>
+        </div>
+        <h1 id="tagline" class="text-4xl sm:text-6xl font-extrabold leading-tight">Cortes con actitud. Barba con precisión.</h1>
+        <p class="mt-3 text-lg text-white/90">Agenda tu cita en segundos. Entra con estilo, sal imparable.</p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a id="waHero" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-emerald-600 text-white hover:opacity-90" target="_blank">Reservar por WhatsApp</a>
+          <a href="#galeria" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-white/90 text-zinc-900 hover:bg-white">Ver trabajos</a>
+        </div>
+        <div class="mt-6 flex items-center gap-2 text-white/80 text-sm">★★★★★ <span>+150 reseñas 5★</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-4">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+      <div class="hover-card rounded-2xl border border-dashed bg-white p-5 flex items-center gap-3">✨ <span class="text-sm font-medium">Herramientas premium</span></div>
+      <div class="hover-card rounded-2xl border border-dashed bg-white p-5 flex items-center gap-3">✅ <span class="text-sm font-medium">Higiene y protocolo</span></div>
+      <div class="hover-card rounded-2xl border border-dashed bg-white p-5 flex items-center gap-3">⏰ <span class="text-sm font-medium">Citas puntuales</span></div>
+      <div class="hover-card rounded-2xl border border-dashed bg-white p-5 flex items-center gap-3">✂️ <span class="text-sm font-medium">Técnica profesional</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servicios" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold">Servicios</h2>
+      <a href="#precios" class="text-sm underline">Ver precios</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="hover-card rounded-2xl bg-white p-6 border">
+        <div class="flex items-center justify-between mb-1"><p class="font-semibold">Corte Clásico</p><span class="font-extrabold">$25</span></div>
+        <p class="text-sm text-zinc-600">Perfilado limpio y acabado mate</p>
+        <div class="mt-3 inline-flex items-center gap-2 text-xs px-2 py-1 rounded-full bg-zinc-100">✅ + lavado express</div>
+      </div>
+      <div class="hover-card rounded-2xl bg-white p-6 border">
+        <div class="flex items-center justify-between mb-1"><p class="font-semibold">Fade / Degradado</p><span class="font-extrabold">$30</span></div>
+        <p class="text-sm text-zinc-600">Transiciones nítidas a tu estilo</p>
+        <div class="mt-3 inline-flex items-center gap-2 text-xs px-2 py-1 rounded-full bg-zinc-100">⭐ Favorito</div>
+      </div>
+      <div class="hover-card rounded-2xl bg-white p-6 border">
+        <div class="flex items-center justify-between mb-1"><p class="font-semibold">Barba & Toalla caliente</p><span class="font-extrabold">$20</span></div>
+        <p class="text-sm text-zinc-600">Afeitado a navaja y cuidado</p>
+        <div class="mt-3 inline-flex items-center gap-2 text-xs px-2 py-1 rounded-full bg-zinc-100">🧖 Relax</div>
+      </div>
+      <div class="hover-card rounded-2xl bg-white p-6 border">
+        <div class="flex items-center justify-between mb-1"><p class="font-semibold">Combo Corte + Barba</p><span class="font-extrabold">$45</span></div>
+        <p class="text-sm text-zinc-600">Look completo en 45 min</p>
+        <div class="mt-3 inline-flex items-center gap-2 text-xs px-2 py-1 rounded-full bg-zinc-100">💸 Ahorra $5</div>
+      </div>
+    </div>
+    <div class="mt-8"><a id="waServicios" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-emerald-600 text-white hover:opacity-90" target="_blank">Reservar ahora</a></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="galeria" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Galería</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <img class="w-full h-56 object-cover rounded-2xl" src="trabajo1.jpg" alt="Trabajo 1" />
+      <img class="w-full h-56 object-cover rounded-2xl" src="trabajo2.jpg" alt="Trabajo 2" />
+      <img class="w-full h-56 object-cover rounded-2xl" src="trabajo3.jpg" alt="Trabajo 3" />
+      <img class="w-full h-56 object-cover rounded-2xl" src="trabajo4.jpg" alt="Trabajo 4" />
+    </div>
+  </section>
+
+  <!-- PRICES & BOOKING -->
+  <section id="precios" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-bold text-lg mb-4">✂️ Lista de precios</h3>
+        <ul class="divide-y">
+          <li class="flex items-center justify-between py-3"><div><p class="font-medium">Corte Clásico</p><p class="text-xs text-zinc-500">Perfilado limpio y acabado mate</p></div><span class="font-bold">$25</span></li>
+          <li class="flex items-center justify-between py-3"><div><p class="font-medium">Fade / Degradado</p><p class="text-xs text-zinc-500">Transiciones nítidas a tu estilo</p></div><span class="font-bold">$30</span></li>
+          <li class="flex items-center justify-between py-3"><div><p class="font-medium">Barba & Toalla caliente</p><p class="text-xs text-zinc-500">Afeitado a navaja y cuidado</p></div><span class="font-bold">$20</span></li>
+          <li class="flex items-center justify-between py-3"><div><p class="font-medium">Combo Corte + Barba</p><p class="text-xs text-zinc-500">Look completo en 45 min</p></div><span class="font-bold">$45</span></li>
+        </ul>
+        <div class="mt-5"><a id="waPrecios" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-emerald-600 text-white hover:opacity-90" target="_blank">Agendar por WhatsApp</a></div>
+        <p class="mt-3 text-xs text-zinc-500">Tiempo promedio: 30–45 min por servicio.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-bold text-lg mb-4">🗓️ Agenda rápida</h3>
+        <form id="waForm" class="grid gap-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="border rounded-xl px-3 py-2" placeholder="Nombre" name="nombre" required />
+            <input class="border rounded-xl px-3 py-2" placeholder="Fecha preferida" name="fecha" type="date" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="border rounded-xl px-3 py-2" placeholder="Teléfono" name="telefono" />
+            <input class="border rounded-xl px-3 py-2" placeholder="Servicio (ej. Fade)" name="servicio" />
+          </div>
+          <textarea class="border rounded-xl px-3 py-2 min-h-[90px]" placeholder="Notas (horario, estilo, etc.)" name="notas"></textarea>
+          <button class="rounded-2xl px-5 py-3 bg-zinc-900 text-white hover:opacity-90" type="submit">Enviar por WhatsApp</button>
+          <p class="text-xs text-zinc-500">Este formulario abrirá WhatsApp con tu mensaje pre-llenado.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex items-end justify-between mb-6"><h2 class="text-2xl sm:text-3xl font-bold">Reseñas</h2><div class="text-sm text-zinc-500">5.0 promedio</div></div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white border p-6"><div>★★★★★</div><p class="mt-3 text-zinc-700">“El mejor fade de la zona. Puntual y detallista.”</p><p class="mt-4 text-sm font-medium">Luis G.</p></div>
+      <div class="rounded-2xl bg-white border p-6"><div>★★★★★</div><p class="mt-3 text-zinc-700">“La barba quedó perfecta.”</p><p class="mt-4 text-sm font-medium">Andrés P.</p></div>
+      <div class="rounded-2xl bg-white border p-6"><div>★★★★★</div><p class="mt-3 text-zinc-700">“Ambiente limpio y música a gusto.”</p><p class="mt-4 text-sm font-medium">Carlos M.</p></div>
+    </div>
+  </section>
+
+  <!-- HOURS & CONTACT -->
+  <section id="horarios" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-bold text-lg mb-4">⏰ Horarios</h3>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 gap-y-2 text-sm">
+          <li class="flex items-center justify-between pr-3"><span class="text-zinc-600">Lun</span><span class="font-medium">10:00 – 7:00</span></li>
+          <li class="flex items-center justify-between pr-3"><span class="text-zinc-600">Mar</span><span class="font-medium">10:00 – 7:00</span></li>
+          <li class="flex items-center justify-between pr-3"><span class="text-zinc-600">Mié</span><span class="font-medium">10:00 – 7:00</span></li>
+          <li class="flex items-center justify-between pr-3"><span class="text-zinc-600">Jue</span><span class="font-medium">10:00 – 7:00</span></li>
+          <li class="flex items-center justify-between pr-3"><span class="text-zinc-600">Vie</span><span class="font-medium">10:00 – 8:00</span></li>
+          <li class="flex items-center justify-between pr-3"><span class="text-zinc-600">Sáb</span><span class="font-medium">10:00 – 8:00</span></li>
+          <li class="flex items-center justify-between pr-3"><span class="text-zinc-600">Dom</span><span class="font-medium">Cerrado</span></li>
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a class="rounded-2xl px-4 py-2 border inline-flex items-center gap-2" id="callBtn">📞 Llamar</a>
+          <a class="rounded-2xl px-4 py-2 bg-emerald-600 text-white hover:opacity-90" id="waHours" target="_blank">Escribir por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white border p-6">
+        <h3 class="font-bold text-lg mb-4">📍 Dirección</h3>
+        <p class="text-sm text-zinc-600" id="address">1234 NW 7th Ave, Miami, FL 33136</p>
+        <div class="mt-4 aspect-[16/9] w-full overflow-hidden rounded-xl">
+            <iframe
+                src="https://www.google.com/maps?q=1234+NW+7th+Ave,+Miami,+FL+33136&output=embed"
+                class="w-full h-full border-0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Preguntas frecuentes</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white border p-6"><h4 class="font-semibold mb-2">¿Atienden sin cita?</h4><p class="text-sm text-zinc-600">Sí, según disponibilidad. Recomendamos agendar por WhatsApp.</p></div>
+      <div class="rounded-2xl bg-white border p-6"><h4 class="font-semibold mb-2">¿Aceptan tarjetas?</h4><p class="text-sm text-zinc-600">Sí, además de efectivo y Zelle.</p></div>
+      <div class="rounded-2xl bg-white border p-6"><h4 class="font-semibold mb-2">¿Hay estacionamiento?</h4><p class="text-sm text-zinc-600">Sí, gratis frente al local.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
+    <h2 class="text-3xl font-extrabold">¿Listo para tu próximo corte?</h2>
+    <p class="mt-2 text-zinc-600">Escríbenos por WhatsApp y asegura tu horario.</p>
+    <div class="mt-5">
+      <a id="waFinal" class="inline-flex items-center gap-2 rounded-2xl px-6 py-3 bg-emerald-600 text-white hover:opacity-90" target="_blank">Reservar ahora por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid md:grid-cols-3 gap-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-zinc-900 text-white grid place-items-center">✂️</div>
+          <span class="font-bold" id="brandName2">Barbería El Estilo</span>
+        </div>
+        <p class="mt-3 text-sm text-zinc-600" id="tagline2">Cortes con actitud. Barba con precisión.</p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold mb-2">Contacto</p>
+        <p class="text-zinc-600" id="address2">1234 NW 7th Ave, Miami, FL 33136</p>
+        <p class="text-zinc-600" id="phone2">Tel: +1 (786) 555-0123</p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold mb-2">Síguenos</p>
+        <div class="flex items-center gap-3">
+          <a id="ig" class="underline" target="_blank">Instagram</a>
+          <a id="fb" class="underline" target="_blank">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="py-3 text-center text-xs text-zinc-500">© <span id="year"></span> <span id="brandName3">Barbería El Estilo</span>. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a id="waFloat" target="_blank" class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 rounded-full shadow-lg bg-emerald-500 text-white px-4 py-3 flex items-center gap-2 hover:scale-[1.02] transition">💬 <span class="hidden sm:inline">WhatsApp</span></a>
+
+  <script>
+    // Pinta datos de BRAND y enlaces de WhatsApp
+    document.getElementById('brandName').textContent = BRAND.name;
+    document.getElementById('brandName2').textContent = BRAND.name;
+    document.getElementById('brandName3').textContent = BRAND.name;
+    document.getElementById('tagline').textContent = BRAND.tagline;
+    document.getElementById('tagline2').textContent = BRAND.tagline;
+    document.getElementById('city').textContent = BRAND.city;
+    document.getElementById('address').textContent = BRAND.address;
+    document.getElementById('address2').textContent = BRAND.address;
+    document.getElementById('phone2').textContent = 'Tel: ' + BRAND.phoneDisplay;
+    document.getElementById('ig').href = BRAND.instagram;
+    document.getElementById('fb').href = BRAND.facebook;
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const hero = document.getElementById('heroImg');
+    hero.src = BRAND.hero;
+
+    const links = ['waTop','waHero','waServicios','waPrecios','waHours','waFinal','waFloat'];
+    links.forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.href = waLink();
+    });
+
+    // Llamar por teléfono
+    document.getElementById('callBtn').href = 'tel:+1-786-555-0123';
+
+    // ----- Mobile menu toggle -----
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const backdrop = document.getElementById('menuBackdrop');
+
+
+    function openMenu(){
+    mobileMenu.classList.remove('opacity-0','pointer-events-none','scale-y-0');
+    mobileMenu.classList.add('opacity-100','scale-y-100');
+    backdrop.classList.remove('opacity-0','pointer-events-none');
+    backdrop.classList.add('opacity-100');
+    menuBtn?.setAttribute('aria-expanded','true');
+    }
+    function closeMenu(){
+    mobileMenu.classList.add('opacity-0','pointer-events-none','scale-y-0');
+    mobileMenu.classList.remove('opacity-100','scale-y-100');
+    backdrop.classList.add('opacity-0','pointer-events-none');
+    backdrop.classList.remove('opacity-100');
+    menuBtn?.setAttribute('aria-expanded','false');
+    }
+    menuBtn?.addEventListener('click', () => {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    expanded ? closeMenu() : openMenu();
+    });
+    backdrop?.addEventListener('click', closeMenu);
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
+    window.addEventListener('resize', ()=>{ if(window.innerWidth >= 640) closeMenu(); });
+
+    // Formulario que arma el mensaje a WhatsApp
+    document.getElementById('waForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const msg = `Hola, soy ${fd.get('nombre')||''}. Quiero agendar ${fd.get('servicio')||'un servicio'} el ${fd.get('fecha')||'día disponible'}. Tel: ${fd.get('telefono')||''}. Notas: ${fd.get('notas')||''}`.trim();
+      window.open(waLink(msg), '_blank');
+    });
+  </script>
+</body>
+</html>
